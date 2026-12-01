@@ -69,3 +69,9 @@ variable "context" {
   })
   description = "Default context for naming and tagging purpose"
 }
+
+variable "cloudwatch_logs_exports" {
+  type        = list(string)
+  default     = null
+  description = "Log types exported to CloudWatch Logs. Null (default) = the engine default this module always set (mariadb: audit, error, general, slowquery; postgres: postgresql, upgrade). [] = no exports."
+}

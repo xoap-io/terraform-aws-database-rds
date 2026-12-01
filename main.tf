@@ -78,7 +78,7 @@ resource "aws_db_instance" "this" {
   performance_insights_enabled        = var.enable_performance_insights
   apply_immediately                   = true
   iam_database_authentication_enabled = true
-  enabled_cloudwatch_logs_exports     = var.instance.engine == "mariadb" ? ["audit", "error", "general", "slowquery"] : var.instance.engine == "postgres" ? ["postgresql", "upgrade"] : []
+  enabled_cloudwatch_logs_exports     = var.cloudwatch_logs_exports != null ? var.cloudwatch_logs_exports : var.instance.engine == "mariadb" ? ["audit", "error", "general", "slowquery"] : var.instance.engine == "postgres" ? ["postgresql", "upgrade"] : []
 
   tags = {
     Name        = module.this_label.id
